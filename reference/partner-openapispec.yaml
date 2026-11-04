@@ -1,6 +1,6 @@
 openapi: "3.0.0"
 info:
-  version: 0.0.199
+  version: 0.0.200
   title: FeeWise Partner API
   description: API for partners
 security: #global settings
@@ -6587,6 +6587,14 @@ components:
       description: Describes a payout made by the system to a channel partner's firm
       type: object
       properties:
+        payout_id:
+          type: string
+          description: The ID of the payout, included in payout.paid and matter.bank-deposit.sync events.
+          format: uuid
+          x-go-type: uuid.UUID
+          x-go-type-import:
+            path: github.com/gofrs/uuid
+            name: uuid
         payout_reference:
           type: string
           description: The unique reference of the payout. This will appear in the bank account statement the payout was made to.
