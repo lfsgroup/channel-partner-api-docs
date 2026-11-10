@@ -1,6 +1,6 @@
 openapi: "3.0.0"
 info:
-  version: 0.0.200
+  version: 0.0.201
   title: FeeWise Partner API
   description: API for partners
 security: #global settings
@@ -6715,6 +6715,7 @@ components:
             - $ref: '#/components/schemas/FirmSurchargeSettingsEvent'
             - $ref: '#/components/schemas/FirmPricingUpdatedEvent'
             - $ref: '#/components/schemas/FirmAffiliationCreatedEvent'
+            - $ref: '#/components/schemas/DataFeedsTransactionMatchedEvent'
 
     ApiKeyRotation:
       type: object
@@ -7735,6 +7736,100 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Product"
+
+    DataFeedsTransactionMatchedEvent:
+      type: object
+      description: >-
+        Payload for datafeeds.transaction.matched, emitted when a positive credit
+        transaction matches an artifact belonging to the firm.
+      required:
+        - transaction_id
+        - account_id
+        - firm_id
+        - external_firm_id
+        - artifact_id
+        - artifact_type
+        - external_artifact_id
+        - external_matter_id
+        - account
+        - amount
+        - transaction_date
+        - reference
+      properties:
+        transaction_id:
+          type: string
+          format: uuid
+          description: The Trek transaction ID, also used as the stable receipt ID for this flow.
+          x-go-type: uuid.UUID
+          x-go-type-import:
+            path: github.com/gofrs/uuid
+            name: uuid
+        account_id:
+          type: string
+          format: uuid
+          description: The bank feed account containing the matched transaction.
+          x-go-type: uuid.UUID
+          x-go-type-import:
+            path: github.com/gofrs/uuid
+            name: uuid
+        firm_id:
+          type: string
+          format: uuid
+          x-go-type: uuid.UUID
+          x-go-type-import:
+            path: github.com/gofrs/uuid
+            name: uuid
+        external_firm_id:
+          type: string
+          description: The firm's ID in the partner system.
+        artifact_id:
+          type: string
+          format: uuid
+          x-go-type: uuid.UUID
+          x-go-type-import:
+            path: github.com/gofrs/uuid
+            name: uuid
+        artifact_type:
+          $ref: '#/components/schemas/ArtifactType'
+        external_artifact_id:
+          type: string
+          minLength: 1
+          description: The artifact's ID in the partner system.
+        external_matter_id:
+          type: string
+          minLength: 1
+          description: The external ID of the artifact's matter.
+        account:
+          type: object
+          description: The firm's bank account matched by the transaction's account number and branch code.
+          required:
+            - external_id
+            - account_type
+          properties:
+            external_id:
+              type: string
+              minLength: 1
+              description: The bank account's ID in the partner system, not Trek's account ID.
+            account_type:
+              $ref: '#/components/schemas/AccountType'
+        amount:
+          type: string
+          format: decimal
+          description: The positive amount of the matched bank transaction, not the artifact's amount.
+          x-go-type: decimal.Decimal
+          x-go-type-import:
+            path: github.com/shopspring/decimal
+          example: "805"
+        currency:
+          $ref: '#/components/schemas/Currency'
+        transaction_date:
+          type: string
+          format: date-time
+          description: The timestamp of the matched bank transaction.
+        reference:
+          type: string
+          description: The matched customer reference with all non-digit characters removed.
+          example: "991234567890"
 
     FirmAffiliationCreatedEvent:
       type: object
