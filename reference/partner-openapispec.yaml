@@ -1,6 +1,6 @@
 openapi: "3.0.0"
 info:
-  version: 0.0.201
+  version: 0.0.202
   title: FeeWise Partner API
   description: API for partners
 security: #global settings
@@ -6909,6 +6909,9 @@ components:
           type: string
           description: The external ID
           example: "external123"
+        external_debtor_id:
+          type: string
+          description: The debtor's ID in the partner system for this artifact share.
         name:
           type: string
           description: The artifact name
@@ -7795,6 +7798,9 @@ components:
           type: string
           minLength: 1
           description: The artifact's ID in the partner system.
+        external_debtor_id:
+          type: string
+          description: The debtor's ID in the partner system for this artifact share.
         external_matter_id:
           type: string
           minLength: 1
